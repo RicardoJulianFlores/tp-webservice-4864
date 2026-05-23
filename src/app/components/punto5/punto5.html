@@ -1,0 +1,91 @@
+<form class="formulario bg-dark text-white p-4 rounded shadow mb-5" #carrerasForm="ngForm" data-bs-theme="dark" style="margin: auto; max-width: fit-content;">
+  <h2 class="text-center mb-4">Carreras</h2>
+  <div class="mb-3">
+    <label for="inputAnio" class="form-label">Año de Carrera:</label>
+    <input type="number" class="form-control" id="inputCantidad" [(ngModel)]="yearRace" name="inputCarrera" placeholder="Ingrese la cantidad" required #anio="ngModel">
+    <div *ngIf="anio.invalid && (anio.dirty || anio.touched)" class="text-danger small">
+      El año es requerido.
+    </div>
+  </div>
+  <button type="submit" class="btn btn-primary" [disabled]="carrerasForm.invalid" (click)="buscar()">
+    Consultar
+  </button>
+  <div class="mb-3">
+    <label for="inputAnio" class="form-label">Año de Clasificacion de Constructores:</label>
+    <input type="number" class="form-control" id="inputCantidad" [(ngModel)]="yearConstructor" name="inputConstructor" placeholder="Ingrese la cantidad" required #anio="ngModel">
+    <div *ngIf="anio.invalid && (anio.dirty || anio.touched)" class="text-danger small">
+      El año es requerido.
+    </div>
+  </div>
+  <button type="submit" class="btn btn-primary" [disabled]="carrerasForm.invalid" (click)="verConstructores()">
+    Consultar
+  </button>
+  <table *ngIf="carreras.length > 1" class="table">
+  <thead>
+    <tr>
+      <th scope="col">Race ID</th>
+      <th scope="col">Carrera</th>
+      <th scope="col">Sesiones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let carrera of carreras">
+      <th scope="row">{{carrera.race_id}}</th>
+      <td>{{carrera.name}}</td>
+      <td>
+        <div *ngFor="let session of carrera.sessions">{{session.id}} - {{session.session_name}}
+            <button class="btn btn-primary" (click)=verSesion(session.id)>VER POSICIONES</button>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+</form>
+
+<div class="modal fade" id="modalCarreras" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Conductores</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row row-cols-1 row-cols-md-4 g-4">
+            <div class="col" *ngFor="let conductor of conductores">
+                <div class="card h-100"> 
+                    {{ conductor.position }} - {{ conductor.name }}
+                </div>
+            </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="modalConstructores" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Conductores</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row row-cols-1 row-cols-md-4 g-4">
+            <div class="col">
+                <div class="card h-100"> 
+                    Primero: {{ constructores[0].position }} - {{ constructores[0].team_name }}
+                </div>
+                <div class="card h-100"> 
+                    Ultimo: {{ constructores[constructores.length - 1].position }} - {{ constructores[constructores.length - 1].team_name }}
+                </div>
+            </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+<button class="btn bg-primary" (click)="obtenerPeliculas()">PELIS</button>
+<h1>LISTA DE PELICULAS RECOMENDADAS</h1>
+<div class="row row-cols-2 row-cols-md-5 g-4" style="margin: 50px;">
+    <div class="col"
+    *ngFor="let peli of peliculas">
+        <div class="card bg-dark text-white h-100">
+            <img [src]="peli.image" class="card-img-top" alt="NO SE ENCONTRÓ UNA IMAGEN">
+            <div class="card-body">
+                <h5 class="card-title">{{ peli.title }}</h5>
+                <p class="card-text">{{ peli.description }}</p>
+            </div>
+        </div>
+    </div>
+</div>

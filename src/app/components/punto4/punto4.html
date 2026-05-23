@@ -1,0 +1,36 @@
+<form class="formulario bg-dark text-white p-4 rounded shadow mb-5" #convertForm="ngForm" data-bs-theme="dark" style="margin: auto; max-width: fit-content;">
+  <h2 class="text-center mb-4">Text To Speech</h2>
+  <div class="mb-3">
+    <label for="inputTexto" class="form-label">Texto:</label>
+    <input type="text" class="form-control" id="inputTexto" [(ngModel)]="input" name="inputCantidad" placeholder="Ingrese el texto" required #texto="ngModel">
+    <div *ngIf="texto.invalid && (texto.dirty || texto.touched)" class="text-danger small">
+      El texto es requerido.
+    </div>
+  </div>
+  <div class="mb-3">
+    <label for="inputInstrucciones" class="form-label">Texto:</label>
+    <input type="text" class="form-control" id="inputInstrucciones" [(ngModel)]="instrucciones" name="inputInstrucciones" placeholder="Ingrese la instruccion" required #instruccion="ngModel">
+    <div *ngIf="texto.invalid && (texto.dirty || texto.touched)" class="text-danger small">
+      El texto es requerido.
+    </div>
+  </div>
+  <div class="mb-3">
+    <label for="selectMonedasFrom" class="form-label">Voz: </label>
+    <select class="form-select" id="selectVoz" required [(ngModel)]="vozSeleccionada" name="selectVoz" #voz="ngModel">
+        <option value="" disabled selected>Seleccione una voz</option>
+        <option *ngFor="let voz of voces" [value]="voz">
+            {{ voz }}
+        </option>
+    </select>
+    <div [hidden]="voz.valid || voz.pristine" class="text-danger small">
+      Debe seleccionar una voz.
+    </div>
+  </div>
+  <button type="submit" class="btn btn-primary" [disabled]="convertForm.invalid" (click)="convert()">
+    Convertir
+  </button><hr>
+  <div *ngIf="result" class="mb-3">
+    <label for="outputAudio">Audio:</label><br>
+    <audio [src]="result" controls></audio>
+  </div>
+</form>

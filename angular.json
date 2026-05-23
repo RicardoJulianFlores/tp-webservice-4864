@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "practicaApi": {
+    "tp-webservice-4864": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -25,7 +25,10 @@
               }
             ],
             "styles": [
-              "src/styles.css"
+              "node_modules/bootstrap/dist/css/bootstrap.min.css"
+            ],
+            "scripts": [
+              "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"
             ]
           },
           "configurations": {
@@ -56,10 +59,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "practicaApi:build:production"
+              "buildTarget": "tp-webservice-4864:build:production"
             },
             "development": {
-              "buildTarget": "practicaApi:build:development"
+              "buildTarget": "tp-webservice-4864:build:development"
             }
           },
           "defaultConfiguration": "development"

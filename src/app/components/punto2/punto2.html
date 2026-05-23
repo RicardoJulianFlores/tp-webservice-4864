@@ -1,0 +1,32 @@
+<h2>Elegí una marca de auto</h2>
+<div class="row row-cols-6 row-cols-md-10 g-3"> <!-- row-cols-md-4 crea 4 columnas en pantallas medianas y grandes row-cols-1 es en zoom y el g-4 espacio entre -->
+  <div class="col" *ngFor="let marca of marcas">
+    <div class="card h-100"> <!-- h-100 hace que las cartas sean del mismo tamaño -->
+        <button (click)="seleccionarModelo(marca.id, marca.name)" class="btn">{{ marca.name }}</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Modelos de la marca {{name}}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row row-cols-1 row-cols-md-4 g-4">
+            <div class="col" *ngFor="let marca of modelos">
+                <div class="card h-100"> 
+                    {{ marca.name }}
+                </div>
+            </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>

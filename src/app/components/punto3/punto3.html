@@ -1,0 +1,41 @@
+<form class="formulario bg-dark text-white p-4 rounded shadow mb-5" #convertForm="ngForm" data-bs-theme="dark" style="margin: auto; max-width: fit-content;">
+  <h2 class="text-center mb-4">Convertidor de monedas</h2>
+  <div class="mb-3">
+    <label for="inputDni" class="form-label">Cantidad:</label>
+    <input type="number" class="form-control" id="inputCantidad" [(ngModel)]="amount" name="inputCantidad" placeholder="Ingrese la cantidad" required #monto="ngModel">
+    <div *ngIf="monto.invalid && (monto.dirty || monto.touched)" class="text-danger small">
+      El monto es requerido.
+    </div>
+  </div>
+  <div class="mb-3">
+    <label for="selectMonedasFrom" class="form-label">De: </label>
+    <select class="form-select" id="selectMonedasFrom" required [(ngModel)]="from" name="selectMonedasFrom" #monedafrom="ngModel">
+        <option value="" disabled selected>Seleccione una moneda</option>
+        <option *ngFor="let moneda of monedas | keyvalue" [value]="moneda.key">
+            {{ moneda.key }} - {{ moneda.value }}
+        </option>
+    </select>
+    <div [hidden]="monedafrom.valid || monedafrom.pristine" class="text-danger small">
+      Debe seleccionar una moneda.
+    </div>
+  </div>
+  <div class="mb-3">
+    <label for="selectMonedasTo" class="form-label">De: </label>
+    <select class="form-select" id="selectMonedasTo" required [(ngModel)]="to" name="selectMonedasTo" #monedato="ngModel">
+        <option value="" disabled selected>Seleccione una moneda</option>
+        <option *ngFor="let moneda of monedas | keyvalue" [value]="moneda.key">
+            {{ moneda.key }} - {{ moneda.value }}
+        </option>
+    </select>
+    <div [hidden]="monedato.valid || monedato.pristine" class="text-danger small">
+      Debe seleccionar una moneda.
+    </div>
+  </div>
+    <div class="mb-3">
+        <label for="exampleFormControlTextarea1" class="form-label">Resultado</label>
+        <textarea class="form-control" rows="1" disabled>{{result | currency:'USD':'symbol'}}</textarea>
+    </div>
+  <button type="submit" class="btn btn-primary" [disabled]="convertForm.invalid" (click)="convert()">
+    Registrar
+  </button>
+</form>
